@@ -659,9 +659,11 @@ Built in three steps: **2a Tour** (done), 2b Collection & Workshop, 2c new headl
 
 **S3.1 Daily Setlist**
 *As a player, I want one shared daily challenge, Wordle-style.*
-- [ ] The seed comes from the date (UTC). Everyone gets the same waves, deck and headliners.
-- [ ] One scored attempt per day. Practice runs afterward are marked as unscored.
-- [ ] A share button copies an emoji summary: wave reached, best chain, a timing grade row, and whether relaxed timing was on.
+- [x] The seed comes from the date (UTC). Everyone gets the same waves, deck and headliners.
+- [x] One scored attempt per day. Practice runs afterward are marked as unscored.
+- [x] A share button copies an emoji summary: wave reached, best chain, a timing grade row, and whether relaxed timing was on.
+
+*As built:* **Daily** is a third mode on the title screen. It plays Encore's endless waves with the day's band of 3 (all 10 teams of 3 in turn, the lead rotating each cycle), the team starter deck and no Collection deck or evolution, so it's the same for everyone. Each wave and each card pick draws from its own stream seeded by the date (`daily-YYYY-MM-DD:wave:N`), so the waves don't depend on how you play (tested). The band evolves once after wave 5 (you choose who). Starting the day's run uses the scored attempt (leaving it unfinished still uses it); later runs show "Practice" and aren't kept. Daily runs don't touch Encore bests but do give Collection XP to the band. The share text (share sheet on phones, else copied): date, band, wave, chain, score, a 10-square 🟩🟨🟥 timing row, relaxed timing on/off and a day streak. Logic in `src/meta/daily.ts`.
 
 **S3.2 Heat tiers**
 - [ ] Heat 1–10 unlock in order after clearing Tour. Each adds one rule modifier.
@@ -670,9 +672,22 @@ Built in three steps: **2a Tour** (done), 2b Collection & Workshop, 2c new headl
 ### Phase 4 — Load-In + polish
 
 **S4.1 Load-In puzzles**
-- [ ] A sliding-block puzzle where you clear gear cases so the van can be loaded. Includes a daily puzzle and a pack of 30 hand-checked levels.
+- [ ] A sliding-block puzzle where you clear gear chests so the wagon can be loaded. Includes a daily puzzle and a pack of 30 hand-checked levels.
 - [ ] Every level is verified as solvable by a solver script, which also reports the minimum number of moves.
 - [ ] Includes undo, restart, and a move counter with par.
+
+**S4.2 Art pass (the Metroid Fusion bar)**
+*As Grant, I want the whole game to look like Thrum's portrait, so it feels finished.*
+- [ ] Every headliner, unit, monster and boss has shaded, palette-indexed pixel art with at least 2 animation frames, drawn to the bar Thrum's portrait set (approved Oct 26).
+- [ ] The playfield is redrawn at a higher internal resolution (toward the GBA's 240 px wide) so that detail reads, and still fits a phone in portrait with input in the bottom ~38%.
+- [ ] Each sprite reads at a glance: a clear silhouette, a dark outline, and lit from the top left.
+- [ ] Calmer flashes and the light on-screen text rule still hold.
+
+---
+
+### Later
+
+Plans after Phase 4 are kept outside this repo. Nothing beyond Phase 4 starts without Grant's go-ahead.
 
 ---
 

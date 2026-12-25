@@ -407,6 +407,67 @@ function estimateValue(def: CardDef, lane: number, s: EngineState, threat: numbe
           const chip = near.reduce((sum, e) => sum + Math.min(e.hp, hit), 0);
           return (saved - 1) * 8 + chip * 0.15 - (s.crowd < 10 ? 20 : 0);
         }
+        // ---- Content pass 2f ----
+        case 'round-of-ale':
+          return 2 + Math.min(s.maxCrowd - s.crowd, 1) * 5;
+        case 'tall-tale':
+          return s.hand.length <= 3 ? 7 : 3;
+        case 'second-wind':
+          return s.chain.links >= 5 ? 18 : s.energy < 3 ? 1 : 0;
+        case 'trebuchet': {
+          const hit = 26 * 1.3;
+          const saved = enemiesInLane.filter((e) => e.depth > 40_000 && e.hp <= hit).reduce((sum, e) => sum + e.crowdDamage, 0);
+          return saved * 6 + enemiesInLane.reduce((sum, e) => sum + Math.min(e.hp, hit), 0) * 0.22 + (armored ? 6 : 0);
+        }
+        case 'smoke-bomb': {
+          const all = s.enemies.filter((e) => e.depth >= 0);
+          return all.length * 0.8 + all.filter((e) => e.depth > 50_000).length * 2;
+        }
+        case 'flam':
+        case 'proclamation':
+        case 'three-part-harmony': {
+          // One hit on the front enemy of each of three lanes.
+          const base = def.id === 'flam' ? (s.clock.beat % 4 === 3 ? 16 : 8) : def.id === 'proclamation' ? 8 : 16;
+          let v = 0;
+          for (const l of [lane - 1, lane, lane + 1]) {
+            if (l < 0 || l > 2) continue;
+            const f = frontEnemy(s, l);
+            if (!f) continue;
+            const slowed = (f.slowUntilBeat ?? -1) > s.clock.beat;
+            v += Math.min(f.hp, base * 1.3 * (def.id === 'three-part-harmony' && slowed ? 2 : 1)) * 0.3;
+            if (def.id === 'proclamation') v += f.depth > 50_000 ? 4 : 2;
+          }
+          return v;
+        }
+        case 'press-roll': {
+          const near = s.units.filter((u) => Math.abs(u.lane - lane) <= 1);
+          return near.reduce((sum, u) => sum + u.damage, 0) * 1.1 + (near.length > 0 ? 2 : 0);
+        }
+        case 'descant': {
+          const near = s.enemies.filter((e) => e.depth >= 0 && Math.abs(e.lane - lane) <= 1);
+          const worn = s.gates.reduce((sum, g) => sum + Math.min(4, g.maxDurability - g.durability), 0);
+          return near.reduce((sum, e) => sum + Math.min(e.hp, 7 * 1.3), 0) * 0.25 + worn * 0.4;
+        }
+        case 'hue-and-cry': {
+          const near = s.enemies.filter((e) => e.depth >= 0 && Math.abs(e.lane - lane) <= 1);
+          const pr = near.filter((e) => ENEMIES[e.kind].priority).length;
+          return (unitsInLane.length < UNIT_SLOTS ? roadieValue(s, lane) : 0) + pr * 8 + Math.min(near.length, 3) * 2;
+        }
+        case 'fermata': {
+          const near = s.enemies.filter((e) => e.depth >= 0 && Math.abs(e.lane - lane) <= 1);
+          return 3 + near.length * 1.5 + near.filter((e) => e.depth > 50_000).length * 3;
+        }
+        case 'pitchforks': {
+          const pr = enemiesInLane.some((e) => ENEMIES[e.kind].priority);
+          const f = frontEnemy(s, lane);
+          return (pr ? 24 : f ? Math.min(f.hp, 39) * 0.4 + (armored ? 6 : 0) : 0) - 6 - (s.crowd < 10 ? 20 : 0);
+        }
+        case 'dare':
+          return (s.energy < 3 ? 9 : 2) - (s.crowd < 12 ? 20 : 0);
+        case 'coronation-march':
+          return s.units.length * (s.clock.beat % 4 === 3 ? 4 : 2) + (hasMember(s, 'fanfare') ? s.units.length * 2 : 0);
+        case 'flourish':
+          return (s.chain.links >= 2 ? laneDps * 2.4 + (hasMember(s, 'fanfare') ? unitsInLane.length * 3 : 0) : 0) + 4;
         default:
           return 3;
       }
@@ -421,6 +482,8 @@ function estimateValue(def: CardDef, lane: number, s: EngineState, threat: numbe
       if (def.id === 'four-on-the-floor') return 4 + s.units.length * 2.5;
       if (def.id === 'resonance') return 4 + s.gates.length * 3;
       if (def.id === 'squires-oath') return 4 + s.units.filter((u) => u.token).length * 3;
+      if (def.id === 'tinkers-cart') return 3 + s.gates.length * 2.5;
+      if (def.id === 'mess-hall') return 4 + (s.chain.links >= 3 ? 8 : 3);
       if (def.id === 'processional') {
         const horned = s.units.filter((u) => u.turns || s.gates.some((g) => g.lane === u.lane && (g.kind === 'aim' || g.kind === 'fan'))).length;
         return 4 + horned * 3;

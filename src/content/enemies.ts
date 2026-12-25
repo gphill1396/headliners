@@ -71,7 +71,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     crowdDamage: 4,
     packSize: 1,
     shieldHits: 8,
-    answers: ['side-fill', 'toolbox', 'bassline', 'post-horn', 'pikeman', 'herald', 'triple-bell'],
+    answers: ['side-fill', 'toolbox', 'bassline', 'post-horn', 'pikeman', 'herald', 'triple-bell', 'bodkin-point'],
   },
   hexer: {
     kind: 'hexer',
@@ -85,7 +85,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     packSize: 1,
     hexRange: 40_000,
     priority: true,
-    answers: ['spotlight', 'heckle', 'rimshot', 'tuning-fork', 'security', 'soprano', 'bouncer', 'summons', 'shawm'],
+    answers: ['spotlight', 'heckle', 'rimshot', 'tuning-fork', 'security', 'soprano', 'bouncer', 'summons', 'shawm', 'hue-and-cry', 'pitchforks'],
   },
   breaker: {
     kind: 'breaker',
@@ -99,7 +99,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     packSize: 1,
     smashPerBeat: 10,
     priority: true,
-    answers: ['spotlight', 'heckle', 'rimshot', 'tuning-fork', 'security', 'soprano', 'bouncer', 'summons', 'shawm'],
+    answers: ['spotlight', 'heckle', 'rimshot', 'tuning-fork', 'security', 'soprano', 'bouncer', 'summons', 'shawm', 'hue-and-cry', 'pitchforks'],
   },
   hush: {
     kind: 'hush',
@@ -126,7 +126,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     crowdDamage: 5,
     packSize: 1,
     charge: { atDepth: 46_000, slowPct: 55, fastPct: 230 },
-    answers: ['lullaby', 'siren-call', 'vibrato', 'heckle', 'power-chord', 'caltrops'],
+    answers: ['lullaby', 'siren-call', 'vibrato', 'heckle', 'power-chord', 'caltrops', 'smoke-bomb', 'fermata', 'proclamation', 'trebuchet'],
   },
   medic: {
     kind: 'medic',
@@ -140,7 +140,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     packSize: 1,
     healsPct: 8,
     priority: true,
-    answers: ['spotlight', 'heckle', 'rimshot', 'tuning-fork', 'security', 'soprano', 'bouncer', 'summons', 'shawm'],
+    answers: ['spotlight', 'heckle', 'rimshot', 'tuning-fork', 'security', 'soprano', 'bouncer', 'summons', 'shawm', 'hue-and-cry', 'pitchforks'],
   },
   nest: {
     kind: 'nest',
@@ -153,7 +153,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     crowdDamage: 3,
     packSize: 1,
     hatches: { kind: 'swarmling', count: 2, everyBeats: 5 },
-    answers: ['fuzz', 'skater', 'power-slide', 'feedback-loop', 'smash-the-guitar', 'bonfire', 'rabble-rouser'],
+    answers: ['fuzz', 'skater', 'power-slide', 'feedback-loop', 'smash-the-guitar', 'bonfire', 'rabble-rouser', 'bell-harp', 'descant', 'trebuchet'],
   },
   ghost: {
     kind: 'ghost',
@@ -179,7 +179,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     crowdDamage: 4,
     packSize: 1,
     hops: { everyBeats: 4 },
-    answers: ['ricochet', 'rabble-rouser', 'bonfire', 'thunder-roll', 'herald', 'triple-bell', 'siren-call', 'smash-the-guitar', 'crew-call', 'cymbal-crash', 'cadenza'],
+    answers: ['ricochet', 'rabble-rouser', 'bonfire', 'thunder-roll', 'herald', 'triple-bell', 'siren-call', 'smash-the-guitar', 'crew-call', 'cymbal-crash', 'cadenza', 'flam', 'press-roll', 'descant', 'proclamation', 'coronation-march', 'three-part-harmony'],
   },
   golem: {
     kind: 'golem',
@@ -192,7 +192,7 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     crowdDamage: 5,
     packSize: 1,
     mires: true,
-    answers: ['herald', 'shawm', 'call-to-arms', 'crossbow', 'power-chord', 'mic-drop'],
+    answers: ['herald', 'shawm', 'call-to-arms', 'crossbow', 'power-chord', 'mic-drop', 'pitchforks', 'trebuchet', 'coronation-march'],
   },
   critic: {
     kind: 'critic',

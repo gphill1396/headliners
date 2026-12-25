@@ -958,6 +958,51 @@ Built in three steps: **2a Tour** (done), 2b Collection & Workshop, 2c new headl
 
 ---
 
+### Content pass 2f — 20 cards toward §6's Phase 3 count (built Dec 24; Grant's go was "run the next content pass"; not played yet)
+
+**Why:** §6 asks for ~130 cards in Phase 3 and the pool had 90. This pass adds 20 (to 110) and is aimed at the two things 2e left thin: answers to the Boggart and the Mire Golem in every headliner's own style, and Fanfare's pool (9 cards against the others' 11). A second pass of about 20 would reach ~130; it should wait until these have been played.
+
+**Rules for this pass:** no new engine parts and no new units. Every card is built from parts that already exist (`'beside'` scope, `turn`, `ifChain`, `ifDownbeat`, `vsSlowedPct`), so nothing needs new code, and nothing needs a sprite.
+
+**S2.9 Every headliner can answer a monster that moves**
+*As a player, I want each headliner to have its own way to hit the lane next door, so a Boggart or a Mire Golem is a problem I solve with my band and not only with neutral cards.*
+- [x] Each headliner gains 2 cards (Fanfare 3). At least one of each headliner's new cards reaches the lanes beside it or the whole field.
+- [x] 7 neutral cards, none of which answers Harpies or Slimes (the two monsters lowest on D6).
+- [x] No card is a unit. Rules text for all 20 comes from the data; the line in hand is 30 characters or fewer.
+- [x] Each card has a test of what it does (`tests/content-2f.test.ts`), and the bots have a value for each.
+- [ ] D1–D8 pass. *D6 does not; see results.*
+
+| Card | Who | Type, cost | What it does |
+|---|---|---|---|
+| Round of Ale | neutral | riff, 1 | Win back 1 crowd, draw 1 |
+| Tall Tale | neutral | riff, 1 | Draw 2 |
+| Smoke Bomb | neutral | riff, 1 | Every enemy slows to 75% for 2 beats |
+| Bodkin Point | neutral | gate, 2 | Shots gain Pierce 1 (24 shots) |
+| Second Wind | neutral, rare | riff, 2 | 1 energy; 3 on a chain of 5 or more |
+| Tinker's Cart | neutral | amp, 3 | On beat 1, every gate regains 2 |
+| Trebuchet | neutral, rare | riff, 4 | 26 to the lane, and slows it |
+| Flam | Thrum | riff, 1 | 8 to the front enemy in three lanes; 16 on beat 1 |
+| Press Roll | Thrum | riff, 2 | Three lanes fire an extra shot. Echo |
+| Bell Harp | Lyra | gate, 2 | Shots gain Splash (24 shots) |
+| Descant | Lyra | riff, 2 | 7 to every enemy in three lanes; every gate regains 4 |
+| Hue and Cry | Clatter | riff, 1 | 8 to a leader in three lanes, and a Squire here |
+| Mess Hall | Clatter, rare | amp, 3 | On beat 1 with a chain of 4 or more: a Squire in every lane |
+| Fermata | Aria | riff, 1 | Three lanes slow to 40% for 2 beats; draw 1 |
+| Three-Part Harmony | Aria, rare | riff, 3 | 16 to the front enemy in three lanes; double if slowed |
+| Pitchforks | Riot | riff, 1 | 30 to a leader. Feedback: 1 crowd |
+| Dare | Riot | riff, 0 | 2 energy. Feedback: 1 crowd |
+| Proclamation | Fanfare | riff, 2 | 8 to the front enemy in three lanes, and slows them |
+| Flourish | Fanfare | riff, 1 | Draw 1; on a chain of 3 or more the lane fires 2 shots sideways |
+| Coronation March | Fanfare, rare | riff, 3 | Every unit fires sideways; 2 shots each on beat 1 |
+
+**As built (Dec 24, branch `content-2d`):**
+- 110 cards: 33 neutral, 13 each for Thrum, Lyra, Clatter, Aria and Riot, 12 for Fanfare. Starter decks are unchanged.
+- New answers: Boggart + Flam, Press Roll, Descant, Proclamation, Coronation March, Three-Part Harmony. Mire Golem + Pitchforks, Trebuchet, Coronation March. Hobgoblin + Bodkin Point. Hag, Troll, Shaman + Hue and Cry, Pitchforks. Warg + Smoke Bomb, Fermata, Proclamation, Trebuchet. Brood Mother + Bell Harp, Descant, Trebuchet.
+- Deviation: a neutral riff that hit every flyer ("Loose the Hawks") was built first and cut. Harpies were already near the bottom of D6, and it was a third all-flyer riff. Tall Tale took its place.
+- Not done: the new riffs play the default riff sound (no entries in `audio/groove.ts`). Second Wind and Mess Hall say "Encore (chain 5+)" and "(chain 4+)" in their text but don't carry the Encore keyword, whose long-press line says 3.
+- **Results**, Encore at 200 runs per bot: median wave Thrum 21, Lyra 20, Clatter 18, Aria 18, Riot 18, Fanfare 18, random 6. D1 3.00× (on the line, as before), D2 6.7×, D3 1.17×, **D4 23.3%** (Bonfire; it was 38.3%, so the wider pool spread the picks), D5 17.8%, D7 3.0, D8 0.1% pass. **D6 fails: Harpies 3.5%** (it failed before this pass at 4.3–4.7%, with the lowest monster changing run to run). Slimes are at 4%. Cutting the all-flyer riff did not move it (3.3% with, 3.5% without), so the likelier cause is the new three-lane riffs, which clear a Harpy pack as a side effect. Not tuned: the D6 proposal in 2e (scale the floor with the roster, 3.4% at 14 monsters) is still Grant's call, and under it this result passes by 0.1.
+- **Tour** (`sim:tour -- --per-team 20`): solo Thrum 96%, Fanfare 95% (was 85%), Lyra 80%, Aria 79%, Clatter 65% (was 76%), Riot 63%. T1 1.54× (unchanged, just over 1.5×). Bands 94% / 68% / 25% at Heat 0/5/10 (T2 fails on the easy side, as before). T3 passes. **T4 3.17×** (Thrum + Lyra + Fanfare 95%, Clatter + Aria + Riot 30%; it was 2.50× after 2e and 3.17× after 2d, and at 20 runs a band ±10 points is noise). Fanfare's three cards helped her most and Clatter's two helped him least; that is the first thing to look at in play. Not tuned, per Grant's call to playtest before more Tour tuning.
+
 ### Later
 
 Plans after Phase 4 are kept outside this repo. Nothing beyond Phase 4 starts without Grant's go-ahead.

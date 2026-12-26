@@ -6,13 +6,14 @@ import { ENEMIES } from '../src/content/enemies';
 import { cardText } from '../src/content/text';
 import { addEnemy, nextBeat, noWaves, playOnBeat, runTicks, testState, toBeatEdge, giveCard } from './helpers';
 
-const HEADLINERS = ['thrum', 'lyra', 'clatter', 'aria', 'riot'] as const;
+const HEADLINERS = ['thrum', 'lyra', 'clatter', 'aria', 'riot', 'fanfare'] as const;
 
-test('the full Phase 1 set: about 40 cards, 9 signature cards per headliner, 12-card starter decks', () => {
+test('the full set: about 110 cards, 13 signature cards per headliner (12 for Fanfare), 12-card starter decks', () => {
   const real = CARDS.filter((c) => c.rarity !== 'token');
-  assert.ok(real.length >= 40, `${real.length} cards`);
+  assert.ok(real.length >= 110, `${real.length} cards`);
   for (const h of HEADLINERS) {
-    assert.equal(real.filter((c) => c.headliner === h).length, 9, h);
+    // Fanfare arrived in content pass 2d with 9 and gained 3 in 2f; the first five had 11 and gained 2.
+    assert.equal(real.filter((c) => c.headliner === h).length, h === 'fanfare' ? 12 : 13, h);
     assert.equal(STARTER_DECKS[h].length, 12, h);
     for (const id of STARTER_DECKS[h]) assert.ok(getCard(id), id);
   }
